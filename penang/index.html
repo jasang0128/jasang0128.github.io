@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>A Penang Greeting from Jas Ang</title>
-<meta name="description" content="I’m sending you a little piece of Penang. Press play to open my greeting. — Jas Ang">
+<title>Welcome to Penang with Jas Ang</title>
+<meta name="description" content="I’m Jas Ang, a property agent based in Penang. Wherever you are in the world, let me show you the island I call home.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Welcome to Penang">
-<meta property="og:title" content="A Penang Greeting from Jas Ang">
-<meta property="og:description" content="I’m sending you a little piece of Penang. Press play to open my greeting. — Jas Ang">
+<meta property="og:title" content="Welcome to Penang with Jas Ang">
+<meta property="og:description" content="I’m Jas Ang, a property agent based in Penang. Wherever you are in the world, let me show you the island I call home.">
 <meta property="og:image" content="https://jasang0128.github.io/penang/penang-preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -287,7 +287,7 @@ const sharedGreeting = readGreeting(location.search);
 const GREETING = sharedGreeting || { name: 'Jas Ang', lang: 'en', say: SEASON?.xmas ? 'x' : SEASON?.id === 'year' ? 'n' : SEASON?.id === 'lunar' ? 'c' : 'p' }; if (GREETING?.say === 'c' && SEASON?.id !== 'lunar') GREETING.say = 'p'; // the lunar wish waits for its season
 function dressFront() { const S = SEASON, R = document.documentElement.classList, W = document.getElementById('wish'), B = document.getElementById('bulbs'); if (!W) return; R.toggle('yearend', S?.id === 'year'); R.toggle('lunar', S?.id === 'lunar'); R.toggle('greeted', !!GREETING);
   W.textContent = GREETING ? TALK[GREETING.lang].f : !S ? '' : S.id === 'lunar' ? `Happy Chinese New Year ${S.year}` : S.xmas ? `Merry Christmas and a happy New Year ${S.year}` : `Happy New Year ${S.year}`; W.lang = GREETING ? GREETING.lang : 'en';
-  if (GREETING) { const say = document.getElementById('say'), b = document.createElement('b'); b.lang = GREETING.lang; b.dir = 'auto'; b.textContent = TALK[GREETING.lang].by.replace('{n}', () => GREETING.name); say.replaceChildren(b, sharedGreeting ? 'The monkey is holding it for you. Press play to open it.' : 'I’m sending you a little piece of Penang. Press play to open it.'); }
+  if (GREETING) { const say = document.getElementById('say'), b = document.createElement('b'); b.lang = GREETING.lang; b.dir = 'auto'; b.textContent = sharedGreeting ? TALK[GREETING.lang].by.replace('{n}', () => GREETING.name) : 'Jas Ang · Penang Property Agent'; say.replaceChildren(b, sharedGreeting ? 'The monkey is holding it for you. Press play to open it.' : 'Wherever you are, press play and explore the island I call home.'); }
   const P = document.querySelector('#lights path'), L = P.getTotalLength(), red = S?.id === 'lunar', n = innerWidth < 600 ? red ? 7 : 13 : red ? 15 : 25, C = ['#ffd25b', '#f2503f', '#46aa69', '#fffaf0', '#1d93b9']; let h = ''; if (S) for (let i = 0; i < n; i++) { const p = P.getPointAtLength(L * (i + .5) / n); h += `<i style="left:${p.x / 10}%;top:${p.y / .9}%;--c:${C[i % 5]};animation-delay:${-(i % 5) * .62}s"></i>`; } B.innerHTML = h; }
 dressFront();
 </script>
