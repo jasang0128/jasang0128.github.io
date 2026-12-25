@@ -215,7 +215,7 @@ dialog p{margin:18px 0 10px;font-size:16px}
   <div class="row"><button id="go" class="big" hidden>Play with sound</button><button id="quiet" class="big alt" hidden>Play silently</button></div></div>
 </section>
 <nav id="panel" aria-label="Places and weather">
-  <div id="share"><button id="greet">Send a greeting</button><a id="clip" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6.500 10l5.500 5.500 5.500-5.500M4 20.500h16"/></svg><span>Save the video<small><bdi id="clip2"></bdi> · <bdi>1:06, 10 MB</bdi></small></span></a></div>
+  <div id="share"><button id="greet">Send a greeting</button><a id="clip" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6.500 10l5.500 5.500 5.500-5.500M4 20.500h16"/></svg><span>Save the video<small><bdi id="clip2"></bdi> · <bdi>0:20, 11 MB</bdi></small></span></a></div>
   <div id="views"></div>
   <label class="tod"><span>Dawn</span><input id="tod" type="range" min="0" max="100" value="30" aria-label="Time of day, dawn to night"><span>Night</span></label>
   <div id="tools"><button id="again"><b>Film</b>Replay</button><button id="pet"><b>Call</b>Monkey</button><button id="wet"><b>Rain</b><i></i></button><button id="cam"><b>Photo</b>Postcard</button><button id="snd"><b>Sound</b><i></i></button></div>
@@ -8495,7 +8495,7 @@ const VIEWS = [ // the places to wander: which scene, the moment it rests at, an
   document.addEventListener('visibilitychange', () => { if (snd.ctx && !paused) document.hidden ? snd.ctx.suspend() : snd.ctx.resume(); last = performance.now(); }); addEventListener('resize', fit); new ResizeObserver(fit).observe(st);
   if (GREETING) $('greet').textContent = 'Send one back';
   // the film as a file beside this page; a page shown inside another may not save files, so there the video opens in a tab of its own
-  { const a = $('clip'); a.href = new URL('welcome-to-penang.mp4', HOME); const inside = window.top !== window.self; if (inside) { a.target = '_blank'; } else a.download = ''; a.addEventListener('click', () => { wake(); tell(inside ? 'The video opens in a new tab, ready to save' : 'Look for the video in your downloads'); }); }
+  { const a = $('clip'); a.href = new URL('welcome-to-penang.mp4?v=jas20', HOME); const inside = window.top !== window.self; if (inside) { a.target = '_blank'; } else a.download = ''; a.addEventListener('click', () => { wake(); tell(inside ? 'The video opens in a new tab, ready to save' : 'Look for the video in your downloads'); }); }
   
   fit(); $('load').hidden = true; $('go').hidden = $('quiet').hidden = false; mark(); window.__early = performance.now(); requestAnimationFrame(t => { last = t; frame(t); });
   // the places the film reaches later go on being built while the poster is looked at
