@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Welcome to Penang</title>
-<meta name="description" content="Welcome to Penang: a flat poster that opens into a 3D anime film of three and a half minutes. A little monkey comes down Penang Hill for one day of trains, trishaws, street food, temples, gardens, paddy fields, forest, beaches and batik, with something to do at each of 32 places.">
+<title>A Penang Greeting from Jas Ang</title>
+<meta name="description" content="I’m sending you a little piece of Penang. Press play to open my greeting. — Jas Ang">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Welcome to Penang">
-<meta property="og:title" content="Welcome to Penang">
-<meta property="og:description" content="A short anime film. A little monkey spends one day in Penang and carries it home in a basket.">
+<meta property="og:title" content="A Penang Greeting from Jas Ang">
+<meta property="og:description" content="I’m sending you a little piece of Penang. Press play to open my greeting. — Jas Ang">
 <meta property="og:image" content="https://jasang0128.github.io/penang/penang-preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -283,10 +283,11 @@ const WHERE = { india: 'india', top: 'top', ramlee: 'ramlee', batik: 'batik', en
 window.openFit = () => { const T = document.getElementById('title'); if (!T) return; const b = T.getBoundingClientRect(), W = b.width || innerWidth, H = b.height || innerHeight, a = W / H, tall = a < 1; let vh = tall ? 1240 : Math.min(1500, Math.max(1180, 2000 / a)); if (vh * a > 2740) vh = 2740 / a;
   const u = H / vh, top = (tall ? 1200 : 1180) - vh, cx = tall ? 1060 : 1050, w = document.getElementById('world'); if (!w) return; window.openView = { vh, top }; w.style.transform = `translate(${W / 2 - cx * u}px,${-top * u}px) scale(${u})`; w.style.setProperty('--a', tall ? Math.max(0, Math.min(560, 1330 - vh * a / 2)) : 26); w.style.setProperty('--sx', (tall ? 1060 + vh * a * .27 : 1790) + 'px'); w.style.setProperty('--sy', (tall ? 262 : 352) + 'px'); };
 openFit(); addEventListener('resize', openFit);
-const GREETING = readGreeting(location.search); if (GREETING?.say === 'c' && SEASON?.id !== 'lunar') GREETING.say = 'p'; // the lunar wish waits for its season
+const sharedGreeting = readGreeting(location.search);
+const GREETING = sharedGreeting || { name: 'Jas Ang', lang: 'en', say: SEASON?.xmas ? 'x' : SEASON?.id === 'year' ? 'n' : SEASON?.id === 'lunar' ? 'c' : 'p' }; if (GREETING?.say === 'c' && SEASON?.id !== 'lunar') GREETING.say = 'p'; // the lunar wish waits for its season
 function dressFront() { const S = SEASON, R = document.documentElement.classList, W = document.getElementById('wish'), B = document.getElementById('bulbs'); if (!W) return; R.toggle('yearend', S?.id === 'year'); R.toggle('lunar', S?.id === 'lunar'); R.toggle('greeted', !!GREETING);
   W.textContent = GREETING ? TALK[GREETING.lang].f : !S ? '' : S.id === 'lunar' ? `Happy Chinese New Year ${S.year}` : S.xmas ? `Merry Christmas and a happy New Year ${S.year}` : `Happy New Year ${S.year}`; W.lang = GREETING ? GREETING.lang : 'en';
-  if (GREETING) { const say = document.getElementById('say'), b = document.createElement('b'); b.lang = GREETING.lang; b.dir = 'auto'; b.textContent = TALK[GREETING.lang].by.replace('{n}', () => GREETING.name); say.replaceChildren(b, 'The monkey is holding it for you. Press play to open it.'); }
+  if (GREETING) { const say = document.getElementById('say'), b = document.createElement('b'); b.lang = GREETING.lang; b.dir = 'auto'; b.textContent = TALK[GREETING.lang].by.replace('{n}', () => GREETING.name); say.replaceChildren(b, sharedGreeting ? 'The monkey is holding it for you. Press play to open it.' : 'I’m sending you a little piece of Penang. Press play to open it.'); }
   const P = document.querySelector('#lights path'), L = P.getTotalLength(), red = S?.id === 'lunar', n = innerWidth < 600 ? red ? 7 : 13 : red ? 15 : 25, C = ['#ffd25b', '#f2503f', '#46aa69', '#fffaf0', '#1d93b9']; let h = ''; if (S) for (let i = 0; i < n; i++) { const p = P.getPointAtLength(L * (i + .5) / n); h += `<i style="left:${p.x / 10}%;top:${p.y / .9}%;--c:${C[i % 5]};animation-delay:${-(i % 5) * .62}s"></i>`; } B.innerHTML = h; }
 dressFront();
 </script>
