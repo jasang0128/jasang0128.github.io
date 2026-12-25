@@ -215,7 +215,7 @@ dialog p{margin:18px 0 10px;font-size:16px}
   <div class="row"><button id="go" class="big" hidden>Play with sound</button><button id="quiet" class="big alt" hidden>Play silently</button></div></div>
 </section>
 <nav id="panel" aria-label="Places and weather">
-  <div id="share"><button id="greet">Send a greeting</button><a id="clip" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6.500 10l5.500 5.500 5.500-5.500M4 20.500h16"/></svg><span>Save the video<small><bdi id="clip2"></bdi> · <bdi>0:20, 11 MB</bdi></small></span></a></div>
+  <div id="share"><button id="greet">Send a greeting</button><a id="clip" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M6.500 10l5.500 5.500 5.500-5.500M4 20.500h16"/></svg><span>Save the video<small><bdi id="clip2"></bdi> · <bdi>1:06, 10.2 MB</bdi></small></span></a></div>
   <div id="views"></div>
   <label class="tod"><span>Dawn</span><input id="tod" type="range" min="0" max="100" value="30" aria-label="Time of day, dawn to night"><span>Night</span></label>
   <div id="tools"><button id="again"><b>Film</b>Replay</button><button id="pet"><b>Call</b>Monkey</button><button id="wet"><b>Rain</b><i></i></button><button id="cam"><b>Photo</b>Postcard</button><button id="snd"><b>Sound</b><i></i></button></div>
@@ -7955,7 +7955,7 @@ Object.assign(LABEL, { shops: 'dressup' });
 // nine greetings on paper kites over the harbour: tap one to learn how to say it
 const SAYIT = { 'zh-Hans': 'Huānyíng', th: 'Yin di ton rap', ta: 'Varaverkirom', ja: 'Yōkoso', ko: 'Hwanyeonghamnida' };
 ACTS.poster = G => {
-  const P = G.film.P.finale, all = new THREE.Group(); P.scene.add(all); const C = ['#e4483d', '#1f8f8a', '#f0932b', '#3f6fc0', '#c2417c', '#4a9a50', '#d8662e', '#6a54b0', '#c8963a'], src = [...document.querySelectorAll('#hello svg')], W = 512, H = 300;
+  const P = G.film.P.finale, all = new THREE.Group(); P.scene.add(all); const C = ['#e4483d', '#1f8f8a', '#f0932b', '#3f6fc0', '#c2417c', '#4a9a50', '#d8662e', '#6a54b0', '#c8963a'], src = [...document.querySelectorAll('#greets svg')], W = 512, H = 300;
   const L = src.map((e, i) => { const [x0, y0, w, h] = e.getAttribute('viewBox').split(' ').map(Number), cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d'), R = 34, y1 = 208; x.fillStyle = '#fff8ea'; x.beginPath(); x.roundRect(6, 6, W - 12, y1 - 6, R); x.fill(); x.lineWidth = 7; x.strokeStyle = '#3a2430'; x.stroke(); x.fillStyle = C[i]; x.beginPath(); x.roundRect(19, 19, W - 38, y1 - 32, R - 12); x.fill(); x.strokeStyle = 'rgba(255,248,234,.55)'; x.lineWidth = 3; x.beginPath(); x.roundRect(30, 30, W - 60, y1 - 54, R - 18); x.stroke();
     for (const [X, s] of [[74, -1], [W - 74, 1]]) for (let k = 0; k < 3; k++) { x.strokeStyle = '#3a2430'; x.lineWidth = 13; x.lineCap = 'round'; const T = () => { x.beginPath(); x.moveTo(X + (k - 1) * 16, y1 + 4); x.quadraticCurveTo(X + (k - 1) * 22 + s * 8, y1 + 40, X + (k - 1) * 26 - s * 6, H - 12 - (k === 1 ? 0 : 14)); x.stroke(); }; T(); x.strokeStyle = k === 1 ? '#fff8ea' : C[(i + 4) % 9]; x.lineWidth = 6.5; T(); }
     const s = Math.min((W - 96) / w, 96 / h); x.save(); x.translate(W / 2 - (x0 + w / 2) * s, 107 - (y0 + h / 2) * s); x.scale(s, s); x.fillStyle = '#fffaf0'; x.fill(new Path2D(e.querySelector('path').getAttribute('d'))); x.restore();
@@ -8495,7 +8495,7 @@ const VIEWS = [ // the places to wander: which scene, the moment it rests at, an
   document.addEventListener('visibilitychange', () => { if (snd.ctx && !paused) document.hidden ? snd.ctx.suspend() : snd.ctx.resume(); last = performance.now(); }); addEventListener('resize', fit); new ResizeObserver(fit).observe(st);
   if (GREETING) $('greet').textContent = 'Send one back';
   // the film as a file beside this page; a page shown inside another may not save files, so there the video opens in a tab of its own
-  { const a = $('clip'); a.href = new URL('welcome-to-penang.mp4?v=jas20', HOME); const inside = window.top !== window.self; if (inside) { a.target = '_blank'; } else a.download = ''; a.addEventListener('click', () => { wake(); tell(inside ? 'The video opens in a new tab, ready to save' : 'Look for the video in your downloads'); }); }
+  { const a = $('clip'); a.href = new URL('welcome-to-penang.mp4?v=jas66', HOME); const inside = window.top !== window.self; if (inside) { a.target = '_blank'; } else a.download = ''; a.addEventListener('click', () => { wake(); tell(inside ? 'The video opens in a new tab, ready to save' : 'Look for the video in your downloads'); }); }
   
   fit(); $('load').hidden = true; $('go').hidden = $('quiet').hidden = false; mark(); window.__early = performance.now(); requestAnimationFrame(t => { last = t; frame(t); });
   // the places the film reaches later go on being built while the poster is looked at
